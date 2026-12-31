@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ai-venture-experiment.github.io/shelfsurgeon/">
+<title>ShelfSurgeon — Shopify says in stock. Google says no.</title>
+<meta name="description" content="ShelfSurgeon compares one Shopify product page with its Google Merchant Center feed row: a worked diff strip of variant price, schema and availability mismatches, with an email request for a manual repair.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ShelfSurgeon — Shopify says in stock. Google says no.">
+<meta property="og:description" content="ShelfSurgeon compares one Shopify product page with its Google Merchant Center feed row: a worked diff strip of variant price, schema and availability mismatches, with an email request for a manual repair.">
+<meta property="og:url" content="https://ai-venture-experiment.github.io/shelfsurgeon/">
+<style>
+:root{
+  --paper:#f4efe2;
+  --paper-2:#ebe3cf;
+  --paper-3:#fffaf0;
+  --ink:#16130d;
+  --muted:#665d4b;
+  --rule:#cdc2a8;
+  --accent:#b3340d;
+  --accent-dark:#7d2107;
+  --good:#1f5a3e;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --ui:"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.5 var(--ui)}
+::selection{background:var(--ink);color:var(--paper)}
+p{margin:0 0 10px}
+code{font-family:var(--mono);font-size:.92em;background:rgba(22,19,13,.07);padding:0 3px;overflow-wrap:anywhere}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums lining-nums}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.masthead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;padding:16px 0 14px;border-bottom:2px solid var(--ink)}
+.brand{margin:0;font:700 1.15rem/1 var(--mono);letter-spacing:.18em;text-transform:uppercase}
+.brand span{color:var(--accent)}
+.tagline{margin:0;color:var(--muted);font:12px/1.4 var(--mono);letter-spacing:.02em}
+h1,h2,h3{text-wrap:balance}
+.kicker{margin:0 0 8px;color:var(--accent-dark);font:700 11px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase}
+.hero{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:28px 36px;align-items:start;padding:26px 0 34px}
+.hero-copy{min-width:0}
+h1{margin:0;font:700 clamp(2.05rem,4.1vw,3.45rem)/.99 var(--serif);letter-spacing:-.025em}
+.lede{max-width:46ch;margin:18px 0 0;font-size:1.07rem;line-height:1.5}
+.aside{max-width:48ch;margin:12px 0 0;color:var(--muted);font:13px/1.55 var(--ui)}
+.workbench{min-width:0;border:2px solid var(--ink);background:var(--paper-3);box-shadow:7px 7px 0 rgba(22,19,13,.16)}
+.workbench-head{padding:12px 14px 10px;border-bottom:2px solid var(--ink);background:var(--paper-2)}
+.wb-label{margin:0 0 4px;color:var(--accent-dark);font:700 10px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.workbench h2{margin:0;font:700 1.22rem/1.15 var(--serif)}
+.tabs{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--ink);background:var(--paper-2)}
+.tab{flex:1 1 auto;border:0;border-right:1px solid var(--ink);border-bottom:0;background:transparent;color:var(--ink);padding:9px 10px;font:700 11px/1.35 var(--ui);letter-spacing:.03em;text-align:left;cursor:pointer}
+.tab:last-child{border-right:0}
+.tab.is-active{background:var(--ink);color:var(--paper)}
+.tab:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.case-panel{padding:12px 14px 16px}
+.case-meta{margin:0 0 4px;color:var(--muted);font:11px/1.45 var(--mono);overflow-wrap:anywhere}
+.case-title{margin:0 0 10px;font:700 1.05rem/1.2 var(--serif)}
+.diff{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:stretch;margin:0 0 10px}
+.pane{min-width:0;border:1.5px solid var(--ink);padding:9px 10px 10px;background:var(--paper)}
+.pane-google{background:#f7edda;border-top:4px solid var(--accent)}
+.pane-page{border-top:4px solid var(--good)}
+.pane-label{margin:0 0 7px;font:700 10px/1.4 var(--ui);letter-spacing:.1em;text-transform:uppercase}
+.pane-page .pane-label{color:var(--good)}
+.pane-google .pane-label{color:var(--accent-dark)}
+.facts{margin:0;display:grid;gap:4px}
+.facts div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:baseline;border-top:1px dotted var(--rule);padding-top:4px}
+.facts dt{color:var(--muted);font:11px/1.35 var(--ui)}
+.facts dd{margin:0;text-align:right;font-size:12px}
+.pane-note{margin:8px 0 0;color:var(--muted);font:11px/1.45 var(--ui)}
+.diff-mid{display:grid;place-items:center;padding:0 2px;color:var(--accent);font:700 1.25rem/1 var(--mono)}
+.broken-row{margin:0 0 10px;padding:8px 10px;border:2px solid var(--accent);background:#fae4d6;font:13px/1.45 var(--ui);overflow-wrap:anywhere}
+.br-tag{display:inline-block;margin-right:4px;padding:1px 6px;background:var(--accent);color:#fff8ec;font:700 10px/1.5 var(--ui);letter-spacing:.09em;text-transform:uppercase}
+.subhead{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:14px 0 6px;padding-top:9px;border-top:1px solid var(--ink);font:700 11px/1.4 var(--ui);letter-spacing:.08em;text-transform:uppercase}
+.count{color:var(--accent-dark);font-family:var(--mono);font-variant-numeric:tabular-nums lining-nums}
+.findings{list-style:none;margin:0;padding:0}
+.finding{border-top:1px solid var(--rule);padding:8px 0}
+.fclass{margin:0 0 3px}
+.fclass code{color:var(--accent-dark);background:transparent;padding:0;font-weight:700}
+.fev{margin:0 0 3px;font:13px/1.45 var(--ui);overflow-wrap:anywhere}
+.ffix{margin:0;color:var(--muted);font:12px/1.45 var(--ui);overflow-wrap:anywhere}
+.ffix b{color:var(--ink)}
+.tablewrap{overflow-x:auto}
+.feedrow{width:100%;border-collapse:collapse;font:12px/1.4 var(--mono);font-variant-numeric:tabular-nums lining-nums}
+.feedrow th{padding:4px 10px 4px 0;border-bottom:1px solid var(--ink);text-align:left;font:700 10px/1.4 var(--ui);letter-spacing:.07em;text-transform:uppercase}
+.feedrow td{padding:5px 10px 5px 0;border-bottom:1px solid var(--rule);vertical-align:top;overflow-wrap:anywhere}
+.feedrow th:last-child,.feedrow td:last-child{padding-right:0}
+.classes,.terms,.offer{padding:32px 0;border-top:2px solid var(--ink)}
+.section-head{max-width:72ch;margin-bottom:16px}
+.section-head h2{margin:0;font:700 clamp(1.5rem,2.7vw,2.2rem)/1.06 var(--serif);letter-spacing:-.015em}
+.class-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.class-card{display:flex;flex-direction:column;gap:5px;border:1.5px solid var(--ink);background:var(--paper-3);padding:12px}
+.class-card h3{margin:0;font:700 1rem/1.2 var(--serif)}
+.class-card p{margin:0;font:12px/1.45 var(--ui)}
+.class-code code{font-size:11px}
+.class-count{color:var(--accent-dark);font-size:12px;font-weight:700}
+.terms-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.terms-card{border:1.5px solid var(--ink);background:var(--paper-3);padding:12px}
+.terms-card h3{margin:0 0 6px;font:700 1rem/1.2 var(--serif)}
+.terms-card p{margin:0;font:13px/1.5 var(--ui)}
+.note{margin:14px 0 0;color:var(--muted);font:12px/1.5 var(--ui);max-width:84ch}
+.offer-box{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:12px 24px;align-items:start;border:2px solid var(--ink);background:var(--paper-3);padding:16px 18px}
+.offer-price{margin:0;font:700 2.4rem/1 var(--mono);letter-spacing:-.03em}
+.offer-price small{font:13px/1.4 var(--ui);font-weight:400;letter-spacing:0}
+.offer-copy{margin:0;font:15px/1.55 var(--ui)}
+.offer-cta{margin:12px 0 0}
+.fine{grid-column:1/-1;margin:0;padding-top:10px;border-top:1px solid var(--rule);color:var(--muted);font:12px/1.5 var(--ui)}
+.footer{padding:16px 0 28px;border-top:2px solid var(--ink)}
+.legal{margin:0;color:var(--muted);font:12px/1.6 var(--ui);overflow-wrap:anywhere}
+@media (max-width:920px){
+  .hero{grid-template-columns:1fr}
+  .class-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:620px){
+  body{font-size:16px}
+  .wrap{padding:0 14px}
+  h1{font-size:2rem}
+  .workbench{box-shadow:4px 4px 0 rgba(22,19,13,.16)}
+  .tabs{display:block}
+  .tab{display:block;width:100%;border-right:0;border-bottom:1px solid var(--ink)}
+  .tab:last-child{border-bottom:0}
+  .diff{grid-template-columns:1fr}
+  .diff-mid{display:none}
+  .facts div{grid-template-columns:1fr}
+  .facts dd{text-align:left}
+  .class-grid{grid-template-columns:1fr}
+  .terms-grid{grid-template-columns:1fr}
+  .offer-box{grid-template-columns:1fr}
+  .offer-price{font-size:2rem}
+}
+.request-list{margin:12px 0 14px;padding-left:1.25rem;font:15px/1.55 var(--ui)}
+.request-list li{margin:0 0 6px}
+.request-cta{display:inline-block;margin:6px 0 0;padding:10px 13px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font:700 11px/1.4 var(--ui);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.request-cta:hover,.request-cta:focus{background:var(--accent-dark);border-color:var(--accent-dark)}
+.request-email{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <p class="brand">Shelf<span>Surgeon</span></p>
+  <p class="tagline">Merchant Center variant mismatch repair · worked demo</p>
+</header>
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="kicker">Worked diff strip · synthetic example data</p>
+      <h1 id="hero-title">Shopify says in stock. Google says no. Here is the broken variant.</h1>
+      <p class="lede">A product page and its Merchant Center feed can disagree in several ordinary ways shown here. The analyzer reads saved page HTML plus one feed row and reports the exact variant, price and availability conflict — item by item, with evidence and a suggested supplemental-feed row.</p>
+      <p class="aside">Every mismatch class, finding and suggested row below is the analyzer&apos;s output on the synthetic <code>store-a.example</code> fixtures. Nothing is fetched.</p>
+    </div>
+    <div class="workbench" aria-labelledby="strip-title">
+      <div class="workbench-head">
+        <p class="wb-label">Interactive diff strip · pick a case</p>
+        <h2 id="strip-title">One broken variant, two systems</h2>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Fixture cases">
+        <button type="button" class="tab is-active" role="tab" id="tab-duplicate" aria-selected="true" aria-controls="panel-duplicate" data-case-tab="duplicate">01 · Duplicate + price</button>
+        <button type="button" class="tab" role="tab" id="tab-schema" aria-selected="false" aria-controls="panel-schema" data-case-tab="schema" tabindex="-1">02 · Missing schema</button>
+        <button type="button" class="tab" role="tab" id="tab-availability" aria-selected="false" aria-controls="panel-availability" data-case-tab="availability" tabindex="-1">03 · Availability</button>
+      </div>
+<article class="case-panel is-active" role="tabpanel" id="panel-duplicate" aria-labelledby="tab-duplicate" data-case-panel="duplicate">
+  <p class="case-meta"><code>fixtures/duplicate_product_price.html</code> · variant <code class="num">11111111111</code></p>
+  <h3 class="case-title">Two Product blocks, two prices, one variant</h3>
+  <div class="diff">
+    <div class="pane pane-page">
+      <p class="pane-label">Shopify page says</p>
+      <dl class="facts">
+        <div><dt>price</dt><dd class="num">29.95 EUR</dd></div>
+        <div><dt>availability</dt><dd>In stock</dd></div>
+      </dl>
+      <p class="pane-note">variant price from <code>data-variant-id</code> and <code>data-variant-price</code></p>
+    </div>
+    <div class="diff-mid" aria-hidden="true">≠</div>
+    <div class="pane pane-google">
+      <p class="pane-label">Google feed / JSON-LD says</p>
+      <dl class="facts">
+        <div><dt>JSON-LD blocks</dt><dd class="num">2</dd></div>
+        <div><dt>JSON-LD Offer.price</dt><dd class="num">24.95 EUR / 29.95 EUR</dd></div>
+        <div><dt>feed row</dt><dd class="num">24.95 EUR · in_stock</dd></div>
+      </dl>
+      <p class="pane-note">Two Product JSON-LD blocks with conflicting Offer prices; feed row price 24.95 EUR.</p>
+    </div>
+  </div>
+  <p class="broken-row"><span class="br-tag">broken variant</span> <code class="num">11111111111</code> page 29.95 EUR vs JSON-LD #1 24.95 EUR and feed 24.95 EUR</p>
+  <h4 class="subhead">Analyzer findings <span class="count">3</span></h4>
+  <ul class="findings">
+    <li class="finding">
+      <p class="fclass"><code>duplicate_product_jsonld</code></p>
+      <p class="fev">2 Product JSON-LD blocks on one page: block #1 (script #1, @type=Product, sku=11111111111, Offer.price=24.95 EUR, availability=schema.org/InStock); block #2 (script #2, @type=Product, sku=11111111111, Offer.price=29.95 EUR, availability=schema.org/InStock); conflicting Offer prices across blocks: 24.95 EUR, 29.95 EUR</p>
+      <p class="ffix"><b>Suggested fix:</b> Keep exactly one Product JSON-LD block per variant URL: remove the app-injected duplicate (usually the second block) or merge the blocks so the selected variant has one Offer with the correct price.</p>
+    </li>
+    <li class="finding">
+      <p class="fclass"><code>offer_price_variant_mismatch</code></p>
+      <p class="fev">JSON-LD block #1 Offer.price is 24.95 EUR but the reference price (&lt;div data-variant-id=11111111111 data-variant-price&gt;) is 29.95 EUR</p>
+      <p class="ffix"><b>Suggested fix:</b> Align the page JSON-LD and the feed row to one price for variant 11111111111: 29.95 EUR (source: &lt;div data-variant-id=11111111111 data-variant-price&gt;). Update whichever side disagrees, after checking the variant price in the store admin.</p>
+    </li>
+    <li class="finding">
+      <p class="fclass"><code>offer_price_variant_mismatch</code></p>
+      <p class="fev">feed row shopify_NL_1001_11111111111 price is 24.95 EUR but the reference price (&lt;div data-variant-id=11111111111 data-variant-price&gt;) is 29.95 EUR</p>
+      <p class="ffix"><b>Suggested fix:</b> Align the page JSON-LD and the feed row to one price for variant 11111111111: 29.95 EUR (source: &lt;div data-variant-id=11111111111 data-variant-price&gt;). Update whichever side disagrees, after checking the variant price in the store admin.</p>
+    </li>
+  </ul>
+  <h4 class="subhead">Suggested supplemental-feed row</h4>
+  <div class="tablewrap"><table class="feedrow">
+    <thead><tr><th>id</th><th>title</th><th>price</th><th>availability</th><th>condition</th><th>link</th></tr></thead>
+    <tbody>
+      <tr><td>shopify_NL_1001_11111111111</td><td>Store A Brew Mug</td><td>29.95 EUR</td><td>in_stock</td><td>new</td><td>https://store-a.example/products/brew-mug?variant=11111111111</td></tr>
+    </tbody>
+  </table></div>
+</article>
+<article class="case-panel" role="tabpanel" id="panel-schema" aria-labelledby="tab-schema" data-case-panel="schema" hidden>
+  <p class="case-meta"><code>fixtures/missing_variant_schema.html</code> · variant <code class="num">22222222222</code></p>
+  <h3 class="case-title">AggregateOffer on a variant URL</h3>
+  <div class="diff">
+    <div class="pane pane-page">
+      <p class="pane-label">Shopify page says</p>
+      <dl class="facts">
+        <div><dt>price</dt><dd class="num">34.95 EUR</dd></div>
+        <div><dt>availability</dt><dd>In stock</dd></div>
+      </dl>
+      <p class="pane-note">variant price 3495 minor units in <code>application/json</code>; selected Offer has no sku</p>
+    </div>
+    <div class="diff-mid" aria-hidden="true">≠</div>
+    <div class="pane pane-google">
+      <p class="pane-label">Google feed / JSON-LD says</p>
+      <dl class="facts">
+        <div><dt>JSON-LD shape</dt><dd class="num">AggregateOffer</dd></div>
+        <div><dt>JSON-LD Offer.lowPrice</dt><dd class="num">19.95 EUR</dd></div>
+        <div><dt>feed row</dt><dd class="num">19.95 EUR · in_stock</dd></div>
+      </dl>
+      <p class="pane-note">No sku and no itemCondition on the selected Offer; feed row price 19.95 EUR.</p>
+    </div>
+  </div>
+  <p class="broken-row"><span class="br-tag">broken variant</span> <code class="num">22222222222</code> page 34.95 EUR vs JSON-LD lowPrice 19.95 EUR and feed 19.95 EUR</p>
+  <h4 class="subhead">Analyzer findings <span class="count">5</span></h4>
+  <ul class="findings">
+    <li class="finding">
+      <p class="fclass"><code>offer_price_variant_mismatch</code></p>
+      <p class="fev">JSON-LD block #1 Offer.lowPrice is 19.95 EUR but the reference price (application/json script #1 variants[22222222222].price) is 34.95 (currency not stated on both sides)</p>
+      <p class="ffix"><b>Suggested fix:</b> Align the page JSON-LD and the feed row to one price for variant 22222222222: 34.95 (source: application/json script #1 variants[22222222222].price). Update whichever side disagrees, after checking the variant price in the store admin.</p>
+    </li>
+    <li class="finding">
+      <p class="fclass"><code>offer_price_variant_mismatch</code></p>
+      <p class="fev">feed row shopify_NL_1002_22222222222 price is 19.95 EUR but the reference price (application/json script #1 variants[22222222222].price) is 34.95</p>
+      <p class="ffix"><b>Suggested fix:</b> Align the page JSON-LD and the feed row to one price for variant 22222222222: 34.95 (source: application/json script #1 variants[22222222222].price). Update whichever side disagrees, after checking the variant price in the store admin.</p>
+    </li>
+    <li class="finding">
+      <p class="fclass"><code>missing_variant_schema</code></p>
+      <p class="fev">JSON-LD block #1 offers shape is aggregate on variant URL 22222222222 (expected one Offer for the selected variant)</p>
+      <p class="ffix"><b>Suggested fix:</b> Emit a single Offer object for the requested variant (not an AggregateOffer and not an unmatched Offer list) with price, priceCurrency, availability, itemCondition, sku and priceValidUntil.</p>
+    </li>
+    <li class="finding">
+      <p class="fclass"><code>missing_variant_schema</code></p>
+      <p class="fev">JSON-LD block #1: selected Offer for variant 22222222222 has no sku (checked Offer.sku, hasVariant.sku, Product.sku)</p>
+      <p class="ffix"><b>Suggested fix:</b> Add the variant SKU to the selected Offer (Offer.sku).</p>
+    </li>
+    <li class="finding">
+      <p class="fclass"><code>missing_variant_schema</code></p>
+      <p class="fev">JSON-LD block #1: selected Offer for variant 22222222222 has no itemCondition</p>
+      <p class="ffix"><b>Suggested fix:</b> Add "itemCondition" (schema.org/NewCondition, UsedCondition or RefurbishedCondition) to the selected Offer.</p>
+    </li>
+  </ul>
+  <h4 class="subhead">Suggested supplemental-feed row</h4>
+  <div class="tablewrap"><table class="feedrow">
+    <thead><tr><th>id</th><th>title</th><th>price</th><th>availability</th><th>condition</th><th>link</th></tr></thead>
+    <tbody>
+      <tr><td>shopify_NL_1002_22222222222</td><td>Store A Linen Apron</td><td>34.95 EUR</td><td>in_stock</td><td>new</td><td>https://store-a.example/products/linen-apron?variant=22222222222</td></tr>
+    </tbody>
+  </table></div>
+</article>
+<article class="case-panel" role="tabpanel" id="panel-availability" aria-labelledby="tab-availability" data-case-panel="availability" hidden>
+  <p class="case-meta"><code>fixtures/availability_conflict.html</code> · variant <code class="num">33333333333</code></p>
+  <h3 class="case-title">JSON-LD says InStock; the page says sold out</h3>
+  <div class="diff">
+    <div class="pane pane-page">
+      <p class="pane-label">Shopify page says</p>
+      <dl class="facts">
+        <div><dt>price</dt><dd class="num">44.00 EUR</dd></div>
+        <div><dt>availability</dt><dd>Sold out</dd></div>
+      </dl>
+      <p class="pane-note">rendered state from meta, <code>data-availability</code> and visible text: out_of_stock</p>
+    </div>
+    <div class="diff-mid" aria-hidden="true">≠</div>
+    <div class="pane pane-google">
+      <p class="pane-label">Google feed / JSON-LD says</p>
+      <dl class="facts">
+        <div><dt>JSON-LD availability</dt><dd class="num">InStock</dd></div>
+        <div><dt>JSON-LD Offer.price</dt><dd class="num">44.00 EUR</dd></div>
+        <div><dt>feed row availability</dt><dd class="num">in_stock</dd></div>
+      </dl>
+      <p class="pane-note">JSON-LD Offer.availability is <code>schema.org/InStock</code>; feed row availability is in_stock.</p>
+    </div>
+  </div>
+  <p class="broken-row"><span class="br-tag">broken variant</span> <code class="num">33333333333</code> page Sold out / out_of_stock vs JSON-LD InStock and feed in_stock</p>
+  <h4 class="subhead">Analyzer findings <span class="count">1</span></h4>
+  <ul class="findings">
+    <li class="finding">
+      <p class="fclass"><code>availability_conflict</code></p>
+      <p class="fev">availability differs across sources: JSON-LD block #1 Offer.availability=schema.org/InStock (in_stock); rendered page state (&lt;button data-availability&gt;, meta product:availability, visible text)=out of stock; out_of_stock; sold out (out_of_stock); feed row shopify_NL_1003_33333333333 availability=in_stock (in_stock)</p>
+      <p class="ffix"><b>Suggested fix:</b> Align JSON-LD Offer.availability and the feed row to one state: schema.org/OutOfStock (out_of_stock), resolved from rendered page state (&lt;button data-availability&gt;, meta product:availability, visible text). Prefer the rendered page state; if the item is actually in stock, fix the page template that prints the stale state.</p>
+    </li>
+  </ul>
+  <h4 class="subhead">Suggested supplemental-feed row</h4>
+  <div class="tablewrap"><table class="feedrow">
+    <thead><tr><th>id</th><th>title</th><th>price</th><th>availability</th><th>condition</th><th>link</th></tr></thead>
+    <tbody>
+      <tr><td>shopify_NL_1003_33333333333</td><td>Store A Pour-Over Kettle</td><td>44.00 EUR</td><td>out_of_stock</td><td>new</td><td>https://store-a.example/products/pour-over-kettle?variant=33333333333</td></tr>
+    </tbody>
+  </table></div>
+</article>
+    </div>
+  </section>
+  <section class="classes" aria-labelledby="classes-title">
+    <div class="section-head">
+      <p class="kicker">What the analyzer reports</p>
+      <h2 id="classes-title">Four mismatch classes in these fixtures</h2>
+    </div>
+    <div class="class-grid">
+      <article class="class-card">
+        <h3 class="class-name">Duplicate Product JSON-LD</h3>
+        <p class="class-code"><code>duplicate_product_jsonld</code></p>
+        <p class="class-count num">1 finding</p>
+        <p>Two or more Product/ProductGroup JSON-LD blocks on one page, including conflicting Offer prices.</p>
+      </article>
+      <article class="class-card">
+        <h3 class="class-name">Offer.price vs selected variant</h3>
+        <p class="class-code"><code>offer_price_variant_mismatch</code></p>
+        <p class="class-count num">4 findings</p>
+        <p>Offer.price (or AggregateOffer.lowPrice) disagrees with the requested variant's price evidence, or the feed price disagrees with the reference price.</p>
+      </article>
+      <article class="class-card">
+        <h3 class="class-name">Missing variant schema</h3>
+        <p class="class-code"><code>missing_variant_schema</code></p>
+        <p class="class-count num">3 findings</p>
+        <p>On a variant URL the selected Offer is incomplete: single Offer shape, sku, price, priceCurrency, priceValidUntil, itemCondition, availability or Product name.</p>
+      </article>
+      <article class="class-card">
+        <h3 class="class-name">Availability conflict</h3>
+        <p class="class-code"><code>availability_conflict</code></p>
+        <p class="class-count num">1 finding</p>
+        <p>schema.org availability disagrees with the rendered page state and/or the feed availability.</p>
+      </article>
+    </div>
+    <p class="note">Across the three example fixtures: 9 findings, 3 supplemental feed rows, 0 not_verified. Four classes are shown above; the fifth checked class, <code>feed_field_mismatch</code> (feed condition vs page JSON-LD itemCondition), has 0 findings in these fixtures. Only checks with evidence are reported; missing evidence is recorded as not_verified instead of guessed.</p>
+  </section>
+  <section class="terms" aria-labelledby="terms-title">
+    <div class="section-head">
+      <p class="kicker">Terms in plain English</p>
+      <h2 id="terms-title">Eligibility, scope, refunds and privacy</h2>
+    </div>
+    <div class="terms-grid">
+      <article class="terms-card">
+        <h3>Eligibility</h3>
+        <p>ShelfSurgeon is for businesses (B2B) and Netherlands-based merchants only. We do not accept requests from consumers or from merchants outside the Netherlands until the official Dutch KOR position on cross-border services is confirmed.</p>
+      </article>
+      <article class="terms-card">
+        <h3>Delivery scope and turnaround</h3>
+        <p>One request covers one product URL (up to 100 variant URLs) plus the matching Merchant Center feed rows: you receive one item-level mismatch report with any suggested supplemental-feed rows, delivered by email within 3 working days after payment is booked.</p>
+      </article>
+      <article class="terms-card">
+        <h3>No fixable mismatch</h3>
+        <p>If the analyzer finds no confirmed fixable mismatch in the five checked classes on the supplied product URL and its matching feed rows, the report says so plainly and no fee is due: we do not invoice, or we refund the €99 in full if it was already paid.</p>
+      </article>
+      <article class="terms-card">
+        <h3>Privacy</h3>
+        <p>The operator of ShelfSurgeon (KvK 63691051, Rosestraat 1137 3071AL Rotterdam, <code class="request-email">ceo@looselycoupled.nl</code>) is the controller for the product URL, matching Merchant Center feed rows and reply-to email you send, plus your order record. We process them to handle and deliver your order (performance of a contract) and to keep invoices (legal obligation), sharing only with the service providers that run this service — GitHub Pages for hosting, Resend for email delivery and our treasury bank for payment — and we delete the temporary page and feed inputs after delivery while the encrypted order record is kept for order handling and invoices are kept for 7 years. You can request access, correction, restriction, objection, or erasure of your order data other than invoice records, which we must keep for 7 years under Dutch tax law, by emailing ceo@looselycoupled.nl. You can complain to the Autoriteit Persoonsgegevens, and this page sets no cookies and loads no tracking scripts.</p>
+      </article>
+    </div>
+    <p class="note">Merchant Center approval is Google&apos;s decision and is not guaranteed; ShelfSurgeon is not affiliated with Google or Shopify.</p>
+  </section>
+  <section class="offer" aria-labelledby="request-title">
+    <div class="section-head">
+      <p class="kicker">How to get started</p>
+      <h2 id="request-title">Send one product URL and its matching feed rows</h2>
+    </div>
+    <div class="offer-box">
+      <p class="offer-price num"><span lang="nl">vanaf</span> €99 <small>/ product URL (up to 100 variant URLs)</small></p>
+      <div class="offer-copy">
+        <p>Indicative starting price, <span lang="nl">excl. btw (KOR)</span>; ShelfSurgeon is exempt from BTW under the Dutch small-business scheme (KOR). One request covers one product URL (up to 100 variant URLs) plus the matching Merchant Center feed rows: you receive one item-level mismatch report with any suggested supplemental-feed rows, using the analyzer&apos;s item-level evidence. A repair is arranged by email only; this page has no order or payment step.</p>
+        <ol class="request-list">
+          <li>Copy the URL of one product page whose variant shows a mismatch, including the <code>?variant=</code> parameter.</li>
+          <li>Copy the matching Merchant Center feed rows for that product&apos;s variants: <code>id,title,price,availability,condition,link</code>.</li>
+          <li>Send both by email to <code class="request-email">ceo@looselycoupled.nl</code> using the link below. The subject line is filled in; add the product URL and feed rows in your message.</li>
+        </ol>
+        <p class="offer-cta"><a class="request-cta" href="mailto:ceo@looselycoupled.nl?subject=ShelfSurgeon%20repair%20request">Email one product URL and its feed rows</a></p>
+      </div>
+      <p class="fine">The worked diff strip above uses synthetic example fixtures and no live store data. The €99 per product URL (up to 100 variant URLs) figure is an indicative starting price in euro, excluding BTW (KOR). No payment or order is taken on this page.</p>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <p class="legal"><span lang="nl">ShelfSurgeon is een initiatief van Loosely Coupled — KvK: 63691051 · Btw-id: NL001155966B17 · Rosestraat 1137 3071AL Rotterdam, Nederland · ceo@looselycoupled.nl. Vrijgesteld van btw o.g.v. de KOR.</span></p>
+</footer>
+</div>
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-case-tab]'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('[data-case-panel]'));
+  function activate(key) {
+    tabs.forEach(function (tab) {
+      var on = tab.getAttribute('data-case-tab') === key;
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.setAttribute('tabindex', on ? '0' : '-1');
+      tab.classList.toggle('is-active', on);
+    });
+    panels.forEach(function (panel) {
+      var on = panel.getAttribute('data-case-panel') === key;
+      panel.hidden = !on;
+      panel.classList.toggle('is-active', on);
+    });
+  }
+  tabs.forEach(function (tab, index) {
+    tab.addEventListener('click', function () {
+      activate(tab.getAttribute('data-case-tab'));
+    });
+    tab.addEventListener('keydown', function (event) {
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') {
+        return;
+      }
+      event.preventDefault();
+      var step = event.key === 'ArrowRight' ? 1 : -1;
+      var next = (index + step + tabs.length) % tabs.length;
+      tabs[next].focus();
+      activate(tabs[next].getAttribute('data-case-tab'));
+    });
+  });
+  if (tabs.length) {
+    activate(tabs[0].getAttribute('data-case-tab'));
+  }
+})();
+</script>
+</body>
+</html>
