@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shelfsurgeon.nl/sitemap.xml
