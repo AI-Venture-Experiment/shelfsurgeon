@@ -1,338 +1,467 @@
 <!doctype html>
-<html lang="en">
+<html lang="nl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://shelfsurgeon.nl/sample/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="ShelfSurgeon worked sample repair reports">
-<meta property="og:description" content="Two worked ShelfSurgeon repair report samples: one real archived public Shopify page snapshot (anonymised) and one clearly labelled synthetic fixture with a supplemental-feed row.">
+<meta property="og:title" content="ShelfSurgeon — voorbeeldrapporten Merchant Center-reparatie">
+<meta property="og:description" content="Twee gescheiden voorbeelden van het ShelfSurgeon Merchant Center-reparatierapport: één echt gearchiveerd en geanonimiseerd, en één duidelijk synthetisch voorbeeld. €99 totaal, btw-vrijgesteld o.g.v. de KOR; geen btw berekend.">
 <meta property="og:url" content="https://shelfsurgeon.nl/sample/">
-<title>ShelfSurgeon worked sample repair reports</title>
-<meta name="description" content="Two worked ShelfSurgeon repair report samples: one real archived public Shopify page snapshot (anonymised) and one clearly labelled synthetic fixture with a supplemental-feed row.">
+<title>ShelfSurgeon — voorbeeldrapporten Merchant Center-reparatie</title>
+<meta name="description" content="Twee gescheiden voorbeelden van het ShelfSurgeon Merchant Center-reparatierapport: één echt gearchiveerd en geanonimiseerd, en één duidelijk synthetisch voorbeeld. €99 totaal, btw-vrijgesteld o.g.v. de KOR; geen btw berekend.">
+<link rel="preload" href="/fonts/barlow-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Barlow Condensed";font-style:normal;font-weight:700;font-display:swap;src:url("/fonts/barlow-condensed-700-latin.woff2") format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:400 700;font-display:swap;src:url("/fonts/source-sans-3-latin.woff2") format("woff2")}
 :root{
-  --paper:#f4efe2;
-  --paper-2:#ebe3cf;
-  --paper-3:#fffaf0;
-  --ink:#16130d;
-  --muted:#665d4b;
-  --rule:#cdc2a8;
-  --accent:#b3340d;
-  --accent-dark:#7d2107;
-  --good:#1f5a3e;
-  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-  --ui:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --workbench:#314F59;
+  --workbench-deep:#203C45;
+  --paper:#F7F6EE;
+  --paper-cool:#E7EEEB;
+  --ink:#18282D;
+  --muted:#52656B;
+  --rule:#AAB8B8;
+  --cobalt:#174A8B;
+  --cobalt-deep:#0E3567;
+  --grease:#F28C28;
+  --grease-soft:#FCE5C4;
+  --success:#23624B;
+  --success-soft:#DDEADF;
+  --focus:#FFD166;
+  --display:"Barlow Condensed","Arial Narrow","Liberation Sans Narrow",Arial,sans-serif;
+  --body:"Source Sans 3","Segoe UI",Arial,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:15.5px/1.5 var(--ui)}
-::selection{background:var(--ink);color:var(--paper)}
-p{margin:0 0 10px}
-code{font-family:var(--mono);font-size:.9em;background:rgba(22,19,13,.07);padding:0 3px;overflow-wrap:anywhere}
-.num{font-family:var(--mono);font-variant-numeric:tabular-nums lining-nums}
-.wrap{max-width:980px;margin:0 auto;padding:0 22px 28px}
-.masthead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 20px;padding:18px 0 12px;border-bottom:2px solid var(--ink)}
-.brand{margin:0;font:700 1.15rem/1 var(--mono);letter-spacing:.18em;text-transform:uppercase}
-.brand span{color:var(--accent)}
-.tagline{margin:0;color:var(--muted);font:12px/1.4 var(--mono);letter-spacing:.02em}
-h1,h2,h3{text-wrap:balance}
-.kicker{margin:0 0 6px;color:var(--accent-dark);font:700 11px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase}
-.hero{padding:26px 0 22px;border-bottom:2px solid var(--ink)}
-h1{margin:0;font:700 clamp(1.9rem,3.6vw,2.9rem)/1.02 var(--serif);letter-spacing:-.02em}
-.meta{display:flex;flex-wrap:wrap;gap:6px 26px;margin:16px 0 0;padding:10px 12px;border:1.5px solid var(--ink);background:var(--paper-3);font:12.5px/1.4 var(--ui)}
-.meta b{font:700 10px/1.4 var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:6px}
-.lede{max-width:78ch;margin:16px 0 0;font-size:16px;line-height:1.55}
-.section{padding:26px 0 4px;border-bottom:1px solid var(--rule)}
-.section h2{margin:0 0 12px;font:700 clamp(1.45rem,2.5vw,2rem)/1.08 var(--serif);letter-spacing:-.012em}
-.section h3{margin:0 0 8px;font:700 1.05rem/1.2 var(--serif)}
-.note{margin:10px 0 0;color:var(--muted);font:12.5px/1.5 var(--ui);max-width:84ch}
-.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+body{margin:0;background:var(--paper-cool);color:var(--ink);font:1.125rem/1.55 var(--body)}
+::selection{background:var(--cobalt);color:var(--paper)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+p{margin:0 0 16px;text-wrap:pretty}
+h1,h2,h3,h4,h5{text-wrap:balance;margin:0 0 16px;font-family:var(--display);font-weight:700;letter-spacing:0;line-height:1.05}
+h1{font-size:clamp(3rem,7.2vw,5rem);line-height:.92}
+h2{font-size:clamp(2.25rem,4.4vw,4rem);line-height:.98}
+h3{font-size:1.75rem}
+h4{font-size:1.5rem}
+h5{font-size:1.25rem}
+a{color:var(--cobalt);font-weight:700;text-underline-offset:2px}
+a:hover,a:visited{color:var(--cobalt-deep)}
+code{font-family:var(--mono);font-size:.9em;background:rgba(24,40,45,.06);padding:0 3px;overflow-wrap:anywhere}
+.num,.price,td.num{font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px 48px}
+.masthead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;padding:20px 0 16px;border-bottom:2px solid var(--ink)}
+.brand{margin:0;font:700 28px/1 var(--display);letter-spacing:.04em}
+.tagline{margin:0;color:var(--muted);font-size:.9375rem;line-height:1.4}
+.top-card{margin:32px 0 0;padding:32px;border:2px solid var(--ink);border-radius:4px;background:var(--paper)}
+.top-card h1{margin:0 0 16px}
+.top-card p{margin:0 0 12px;max-width:68ch}
+.price{margin:16px 0;font-family:var(--display);font-weight:700;font-size:72px;line-height:.90;color:var(--ink)}
+.lede{max-width:62ch;font-size:1.1875rem;line-height:1.5}
+.sample-nav{margin:32px 0 0}
+.sample-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.sample-tab{min-height:48px;padding:12px 16px;border:2px solid var(--cobalt);border-radius:2px;background:var(--paper);color:var(--cobalt-deep);font:700 1rem/1.2 var(--body);cursor:pointer}
+.sample-tab.is-active{background:var(--cobalt);color:var(--paper)}
+.sample-tab .tab-state{font-weight:400;font-size:.875rem}
+.sample-block{margin:48px 0 0;padding:32px 0 0;border-top:2px solid var(--ink);transition:opacity 160ms ease-out,background-color 160ms ease-out}
+.sample-head{margin:0 0 24px}
+.sample-head h2{margin:0 0 12px}
+.provenance{display:inline-block;margin:0 0 8px;padding:4px 8px;border:1px solid var(--ink);border-radius:2px;background:var(--paper);font:700 13px/1.25 var(--body);letter-spacing:.09em;text-transform:uppercase}
+.provenance.synthetic{border:2px dashed var(--cobalt);color:var(--cobalt-deep)}
+.sample-meta{margin:0 0 8px;color:var(--muted);font-size:.9375rem;line-height:1.45;overflow-wrap:anywhere}
+.sample-note{max-width:68ch;margin:0;color:var(--muted);font-size:.9375rem;line-height:1.5}
+.report{margin:24px 0 0;padding:32px;border:2px solid var(--ink);border-radius:4px;background:var(--paper)}
+.report-cover{margin:0 0 24px;padding:0 0 24px;border-bottom:2px solid var(--ink)}
+.report-meta{display:flex;flex-wrap:wrap;gap:8px 24px;margin:0 0 16px;padding:0}
+.report-meta div{display:flex;gap:6px;align-items:baseline}
+.report-meta dt{font:700 13px/1.25 var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.report-meta dd{margin:0;font-size:.9375rem;line-height:1.45}
+.report-summary{max-width:68ch;margin:0}
+.report-section{padding:24px 0 8px;border-top:1px solid var(--rule)}
+.report-section:first-of-type{border-top:0;padding-top:0}
+.report-section > p{max-width:68ch}
+.report-section h4{margin:0 0 12px}
+.tablewrap{overflow-x:auto;max-width:100%}
 table{width:100%;border-collapse:collapse}
-th{padding:5px 10px 5px 0;border-bottom:1.5px solid var(--ink);text-align:left;font:700 10px/1.4 var(--ui);letter-spacing:.08em;text-transform:uppercase;vertical-align:bottom}
-td{padding:6px 10px 6px 0;border-bottom:1px solid var(--rule);vertical-align:top;overflow-wrap:anywhere;font-size:13px;line-height:1.45}
+th{padding:8px 12px;border-bottom:2px solid var(--ink);text-align:left;font:700 13px/1.25 var(--body);letter-spacing:.09em;text-transform:uppercase;vertical-align:bottom}
+td{padding:8px 12px;border-bottom:1px solid var(--rule);vertical-align:top;overflow-wrap:anywhere;font-size:15px;line-height:1.45}
 th:last-child,td:last-child{padding-right:0}
-.counts{max-width:680px}
-.counts td:last-child{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums lining-nums;font-weight:700;color:var(--accent-dark)}
-.feedrow{font-family:var(--mono);font-variant-numeric:tabular-nums lining-nums;font-size:12px}
-.items td.evidence,.items td.fix{font-size:12px;line-height:1.45}
-.items .idx{font-family:var(--mono);color:var(--muted)}
-.cls{font-family:var(--mono);color:var(--accent-dark);font-weight:700}
-.url{font-family:var(--mono);font-size:11.5px}
-.fixgroup{margin:0 0 14px;padding:12px 14px;border:1.5px solid var(--ink);background:var(--paper-3);box-shadow:5px 5px 0 rgba(22,19,13,.12)}
+.counts{table-layout:fixed}
+.counts th:nth-child(1){width:32%}
+.counts th:nth-child(3){width:72px;text-align:right}
+.counts td:last-child{text-align:right;font-weight:700}
+.feed-scroll{overflow-x:auto;max-width:100%;border:1px solid var(--rule);border-radius:2px;padding:12px}
+.feed-scroll:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.scroll-label{margin:0 0 8px;font:700 13px/1.25 var(--body);letter-spacing:.09em;text-transform:uppercase}
+.feedrow{min-width:680px;font-size:13px;line-height:1.45;font-variant-numeric:tabular-nums lining-nums}
+.feedrow th,.feedrow td{padding:12px}
+.feedrow th:last-child,.feedrow td:last-child{padding-right:12px}
+.empty{margin:0;padding:16px;border:1px solid var(--rule);border-radius:2px;background:var(--paper-cool);color:var(--ink);font-size:.9375rem;line-height:1.45}
+.fixgroup{margin:0 0 16px;padding:16px;border:1px solid var(--rule);border-radius:2px;background:var(--paper-cool)}
 .fixgroup:last-child{margin-bottom:0}
-.fixgroup h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
-.fixgroup .count{color:var(--accent-dark);font:700 12px/1.4 var(--mono)}
-.fixgroup .code{font-size:11px}
-.fixlist{margin:0 0 10px;padding-left:18px;font-size:13px;line-height:1.5}
+.fixgroup h5{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:0 0 8px;font-size:1.25rem}
+.apply-note{margin:0 0 12px;padding:8px 12px;border:2px solid var(--cobalt);border-radius:2px;color:var(--cobalt-deep);font-weight:700;font-size:.9375rem;line-height:1.45}
+.fixlist{margin:0 0 12px;padding-left:20px;font-size:.9375rem;line-height:1.5}
 .fixlist li{margin:0 0 4px}
+.field-label{margin:0 0 6px;font:700 13px/1.25 var(--body);letter-spacing:.09em;text-transform:uppercase}
 .evidence-list{margin:0;padding:0;list-style:none}
-.evidence-list li{padding:7px 0 0;border-top:1px dotted var(--rule);font-size:12.5px;line-height:1.5;overflow-wrap:anywhere}
+.evidence-list li{padding:8px 0 0;border-top:1px dotted var(--rule);font-size:.9375rem;line-height:1.5;overflow-wrap:anywhere}
 .evidence-list li:first-child{border-top:0;padding-top:0}
-.evidence-list .eu{display:block;color:var(--muted);font:11.5px/1.45 var(--mono);overflow-wrap:anywhere;margin-bottom:2px}
-.empty{margin:0;padding:10px 12px;border:1.5px dashed var(--rule);background:var(--paper-3);color:var(--muted);font-size:13px}
-.scope-list{margin:0;padding-left:18px;font-size:13px;line-height:1.5}
+.evidence-list .eu{display:block;color:var(--muted);font-size:13px;line-height:1.45;overflow-wrap:anywhere;margin-bottom:2px}
+.findings{list-style:none;margin:0;padding:0}
+.finding{padding:16px;border:1px solid var(--rule);border-radius:2px;background:var(--paper-cool);margin:0 0 12px}
+.finding:last-child{margin-bottom:0}
+.finding-head{margin:0 0 12px;font-weight:700;font-size:.9375rem;line-height:1.45}
+.finding-head .status{display:inline-block;padding:2px 6px;border:1px solid var(--ink);border-radius:2px;font:700 13px/1.25 var(--body);letter-spacing:.09em;text-transform:uppercase;background:var(--grease-soft)}
+.finding-head .neq{color:var(--grease);font-weight:700}
+.finding-fields{margin:0}
+.finding-fields .field{display:grid;grid-template-columns:160px minmax(0,1fr);gap:12px;padding:8px 0;border-top:1px dotted var(--rule)}
+.finding-fields .field:first-child{border-top:0;padding-top:0}
+.finding-fields dt{margin:0;color:var(--muted);font:700 13px/1.25 var(--body);letter-spacing:.09em;text-transform:uppercase}
+.finding-fields dd{margin:0;font-size:.9375rem;line-height:1.45;overflow-wrap:anywhere}
+.url{font-family:var(--mono);font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+.scope-list{margin:0;padding-left:20px;font-size:.9375rem;line-height:1.5}
 .scope-list li{margin:0 0 4px}
-.guarantee{margin:0 0 4px;padding:12px 14px;border:2px solid var(--accent);background:#fae4d6;font-size:13px;line-height:1.5}
-.guarantee strong{color:var(--accent-dark)}
-.footer{margin-top:26px;padding:14px 0 20px;border-top:2px solid var(--ink)}
-.legal{margin:0;color:var(--muted);font:12px/1.6 var(--ui);overflow-wrap:anywhere}
+.guarantee{max-width:68ch;margin:0;padding:16px;border:2px solid var(--ink);border-radius:2px;background:var(--paper-cool);font-size:.9375rem;line-height:1.5}
+.terms{margin:48px 0 0;padding:32px 0 0;border-top:2px solid var(--ink)}
+.terms h2{margin:0 0 24px}
+.terms-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.terms-card{padding:24px;border:1px solid var(--rule);border-radius:2px;background:var(--paper)}
+.terms-card h3{margin:0 0 8px;font-size:1.5rem}
+.terms-card p{font-size:1rem;line-height:1.5;margin:0 0 12px}
+.terms-card p:last-child{margin-bottom:0}
+.nofee{padding:24px;border:2px solid var(--success);border-radius:2px;background:var(--success-soft);font-size:1rem;line-height:1.5}
+.note{margin:16px 0 0;color:var(--muted);font-size:.9375rem;line-height:1.5;max-width:72ch}
+.cta-band{margin:32px 0 0;padding:32px;border-radius:4px;background:var(--workbench);color:var(--paper);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.cta-band h2{margin:0 0 8px;color:var(--paper)}
+.cta-band p{margin:0;color:var(--paper)}
+.button{display:inline-block;min-height:48px;padding:14px 20px;border:2px solid var(--paper);border-radius:2px;background:var(--paper);color:var(--cobalt-deep);font:700 1rem/1.2 var(--body);text-decoration:none;text-align:center}
+.button:hover,.button:visited{background:var(--paper-cool);border-color:var(--paper-cool);color:var(--cobalt-deep)}
+.button:active{transform:translateY(1px)}
+.footer{margin:48px 0 0;padding:24px 0 32px;border-top:2px solid var(--ink)}
+.legal{margin:0;color:var(--muted);font-size:12.5px;line-height:1.55;overflow-wrap:anywhere}
+@media (max-width:820px){
+  .wrap{padding-left:24px;padding-right:24px}
+  .report,.top-card,.cta-band{padding:24px}
+  .terms-grid{grid-template-columns:1fr}
+}
 @media (max-width:620px){
-  body{font-size:15px}
-  .wrap{padding:0 14px 24px}
-  h1{font-size:1.8rem}
-  .meta{gap:6px 16px}
-  .fixgroup{box-shadow:3px 3px 0 rgba(22,19,13,.12);padding:11px 12px}
-  .items td,.items th{padding-right:8px}
+  body{font-size:1.0625rem}
+  .wrap{padding-left:16px;padding-right:16px}
+  .top-card,.report,.terms-card,.cta-band{padding:16px}
+  h1{font-size:clamp(3rem,12vw,4rem)}
+  h2{font-size:clamp(2.25rem,9vw,3rem)}
+  .price{font-size:56px}
+  .finding-fields .field{grid-template-columns:1fr;gap:2px}
+  .report-meta{display:block}
+  .report-meta div{margin-bottom:4px}
+  .sample-tab{width:100%}
+  .cta-band .button{width:100%}
 }
-@page{size:A4;margin:14mm}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important}
+  .button:active{transform:none}
+}
 @media print{
-  body{background:#fff;color:#000;font-size:10.5pt;line-height:1.4}
-  .wrap{max-width:none;padding:0}
-  .masthead{padding-top:0}
-  .hero{padding:14px 0 12px}
-  h1{font-size:22pt}
-  .section{padding:16px 0 2px}
-  .section h2{font-size:15pt}
-  .fixgroup,.meta,.guarantee,.empty{background:#fff;box-shadow:none}
-  .guarantee{border:1.2pt solid #000}
-  table{font-size:9pt}
-  th{font-size:8pt}
-  td{font-size:9pt}
-  thead{display:table-header-group}
-  tr{break-inside:avoid;page-break-inside:avoid}
-  .fixgroup{break-inside:avoid;page-break-inside:avoid}
-  h2,h3{break-after:avoid;page-break-after:avoid}
-  .tablewrap{overflow:visible}
+  body{background:#fff}
+  .stagebar,.sample-nav,.cta-band{display:none}
+  .report,.top-card,.terms-card{box-shadow:none}
 }
-.back-link{margin:14px 0 0;font:13px/1.5 var(--ui)}
-.back-link a{color:var(--accent-dark)}
-.sample-block{margin:26px 0 0;padding:18px 0 0;border-top:2px solid var(--ink)}
-.sample-tag{display:inline-block;margin:0 0 8px;padding:2px 7px;border:1.5px solid var(--ink);background:var(--paper-3);font:700 10px/1.5 var(--ui);letter-spacing:.08em;text-transform:uppercase}
-.sample-tag.synthetic{background:var(--accent);color:#fff8ec;border-color:var(--accent)}
-.sample-label{margin:0 0 6px;font:700 clamp(1.3rem,2.3vw,1.8rem)/1.1 var(--serif)}
-.sample-note{max-width:84ch;margin:0 0 14px;font:13px/1.55 var(--ui);color:var(--muted)}
-.terms{padding:26px 0 4px;border-top:2px solid var(--ink)}
-.section-head{max-width:72ch;margin-bottom:14px}
-.section-head h2{margin:0;font:700 clamp(1.45rem,2.5vw,2rem)/1.08 var(--serif);letter-spacing:-.012em}
-.terms-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.terms-card{border:1.5px solid var(--ink);background:var(--paper-3);padding:12px}
-.terms-card h3{margin:0 0 6px;font:700 1rem/1.2 var(--serif)}
-.terms-card p{margin:0;font:13px/1.5 var(--ui)}
-.sample-cta{margin:16px 0 0}
-.sample-cta a{display:inline-block;padding:10px 13px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font:700 11px/1.4 var(--ui);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
-.request-email{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere}
-@media (max-width:620px){.terms-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="masthead">
   <p class="brand">Shelf<span>Surgeon</span></p>
-  <p class="tagline">Worked sample repair reports · real archived page + synthetic fixture</p>
+  <p class="tagline">Merchant Center-reparatie · voorbeeldrapporten</p>
 </header>
 <main>
-  <section class="hero">
-    <p class="kicker">Worked samples · what the €99 report contains</p>
-    <h1>ShelfSurgeon worked sample repair reports</h1>
-    <p class="lede">Two independent examples below: one real archived public Shopify page snapshot (anonymised) with 1 <code>missing_variant_schema</code> finding and 0 feed-fixable rows, and one clearly labelled synthetic fixture (<code>store-a.example</code>) that shows a supplemental-feed row. They are never mixed.</p>
-    <p class="back-link"><a href="https://shelfsurgeon.nl/">ShelfSurgeon home — scope, terms and how to request a repair</a></p>
+  <section class="top-card" aria-labelledby="top-title">
+    <h1 id="top-title">Wat het €99-rapport bevat</h1>
+    <p class="lede">Twee voorbeeldrapporten: één echt gearchiveerd en geanonimiseerd, één synthetisch. Ze blijven gescheiden en worden nooit samengevoegd.</p>
+    <p class="price">€99 totaal</p>
+    <p>Vaste scope: 1 product-URL, maximaal 100 variant-URL's van dat product en de passende Merchant Center-feedregels.</p>
+    <p>btw-vrijgesteld o.g.v. de KOR; geen btw berekend</p>
+    <p>Het rapport bevat de samenvatting, bevindingen per klasse, gecorrigeerde feedregels waar bewijs die ondersteunt, voorgestelde themawijzigingen, bewijs op artikelniveau, niet geverifieerde controles, scope en het Google-besluit. Levering per e-mail binnen 3 werkdagen nadat de €99-betaling is geboekt.</p>
+    <p><a href="https://shelfsurgeon.nl/">Terug naar ShelfSurgeon</a></p>
   </section>
-<div class="sample-block" id="real-archived-sample">
-  <p class="sample-tag">Real archived public page snapshot (anonymised)</p>
-  <h2 class="sample-label">Sample 1 — Real archived Shopify product page</h2>
-  <p class="sample-note">Source: the real archived public page snapshot dated 2025-11-02 UTC (multi-variant coffee gift subscription; Store A, anonymised to <code>store-a.example</code>; the third-party HTML is not redistributed). The analyzer reports exactly 1 <code>missing_variant_schema</code> finding, 0 feed-fixable rows and no supplemental-feed row: the only fix is in the store theme&apos;s Product JSON-LD offers shape.</p>
-<section class="hero">
-  <p class="kicker">Repair report · reference SS-SAMPLE-001</p>
-  <h1>Merchant Center variant repair report for Store A (real archived, anonymised)</h1>
-  <p class="meta"><span><b>Store</b>Store A (real archived, anonymised)</span><span><b>Reference</b><code>SS-SAMPLE-001</code></span><span><b>Product URLs</b><span class="num">1</span></span><span><b>Mismatches</b><span class="num">1</span></span></p>
-  <p class="lede summary">This report covers 1 product URL for Store A (real archived, anonymised) (ref SS-SAMPLE-001), checked against the saved product page HTML and any supplied Merchant Center feed. It found 1 mismatch across 1 mismatch class — Missing or incomplete variant schema: 1. 0 corrected supplemental-feed rows are included for you to upload, and 0 checks could not be verified from the evidence supplied.</p>
-</section>
-<section class="section" id="real-overview">
-  <p class="kicker">Findings at a glance</p>
-  <h2>Mismatches by class</h2>
+  <nav class="sample-nav" data-samples aria-label="Voorbeelden">
+    <div class="sample-tabs" role="tablist" aria-label="Kies een voorbeeld">
+      <button type="button" class="sample-tab is-active" role="tab" id="tab-real" aria-selected="true" aria-controls="real-archived-sample" data-sample-tab="real">Voorbeeld 1 <span class="tab-state">Geselecteerd</span></button>
+      <button type="button" class="sample-tab" role="tab" id="tab-synthetic" aria-selected="false" aria-controls="synthetic-fixture-sample" data-sample-tab="synthetic">Voorbeeld 2 <span class="tab-state"></span></button>
+    </div>
+  </nav>
+  <section class="sample-block" id="real-archived-sample" data-sample-block="real" aria-labelledby="real-sample-title">
+    <header class="sample-head">
+      <p class="provenance real">Echt gearchiveerd · geanonimiseerd</p>
+      <h2 id="real-sample-title">Voorbeeld 1 — Gearchiveerde openbare Shopify-pagina</h2>
+      <p class="sample-meta">2025-11-02 · Store A, geanonimiseerd · 5 varianten · 1 <code>missing_variant_schema</code> · 0 supplemental-feedregels</p>
+      <p class="sample-note">Bron: de echte gearchiveerde openbare paginanapshot van 2025-11-02 UTC (Store A, geanonimiseerd naar <code>store-a.example</code>; de HTML van de derde partij wordt niet opnieuw verspreid). De analyzer meldt exact 1 <code>missing_variant_schema</code>-bevinding en 0 feed-fixbare regels; de enige fix zit in de vorm van de Product JSON-LD-offers van het winkelthema.</p>
+    </header>
+<article class="report" aria-labelledby="real-report-title">
+  <header class="report-cover">
+    <h3 id="real-report-title">Reparatierapport voor Store A (echt gearchiveerd, geanonimiseerd)</h3>
+    <dl class="report-meta">
+      <div><dt>Winkel</dt><dd>Store A (echt gearchiveerd, geanonimiseerd)</dd></div>
+      <div><dt>Referentie</dt><dd><code>SS-SAMPLE-001</code></dd></div>
+      <div><dt>Product-URL's</dt><dd class="num">1</dd></div>
+      <div><dt>Bevindingen</dt><dd class="num">1</dd></div>
+    </dl>
+    <p class="report-summary">Dit rapport dekt 1 product-URL voor Store A (echt gearchiveerd, geanonimiseerd) (referentie SS-SAMPLE-001), gecontroleerd tegen de opgeslagen productpagina-HTML en de aangeleverde Merchant Center-feed. De analyzer vond 1 bevinding in 1 klasse — Ontbrekend of onvolledig variantschema: 1. 0 gecorrigeerde supplemental-feedregels zijn bijgevoegd. 0 controles konden niet worden geverifieerd met het aangeleverde bewijs.</p>
+  </header>
+  <section class="report-section" id="real-overview">
+    <h4>Mismatches per klasse</h4>
 <div class="tablewrap"><table class="counts">
-<thead><tr><th>Mismatch class</th><th>What it means</th><th>Count</th></tr></thead>
+<thead><tr><th>Mismatchklasse</th><th>Wat het betekent</th><th>Aantal</th></tr></thead>
 <tbody>
-<tr><td class="cls"><code>missing_variant_schema</code></td><td>On a variant URL the selected Offer or product is missing a single Offer shape, sku, price, currency, priceValidUntil, condition or availability.</td><td class="num">1</td></tr>
+<tr><td class="cls"><code>missing_variant_schema</code></td><td>Op een variant-URL mist de geselecteerde Offer of het product een enkele Offer-vorm, sku, prijs, valuta, priceValidUntil, conditie of availability.</td><td class="num">1</td></tr>
 </tbody></table></div>
-</section>
-<section class="section" id="real-feed">
-  <p class="kicker">What we fixed</p>
-  <h2>What we changed in the supplemental feed</h2>
-  <p>These 0 rows come from <code>supplemental_feed.csv</code> and are the corrected feed values for the items whose price, availability or condition the analyzer could resolve from evidence. Upload them as a supplemental feed in Merchant Center; page-only schema fixes are not delivered as feed rows.</p>
-<p class="empty">No supplemental-feed rows were generated for this store: no mismatch touched a feed field that a corrected row can fix.</p>
-</section>
-<section class="section" id="real-theme">
-  <p class="kicker">What you must change</p>
-  <h2>What you must change in your store theme / Product JSON-LD</h2>
-  <p>A supplemental feed row cannot fix the page markup. Findings in these classes may require a change in your Shopify theme or app that prints the Product JSON-LD; the suggested fix states which side disagrees. Each group lists the analyzer's suggested fix and the item-level evidence.</p>
+  </section>
+  <section class="report-section" id="real-feed">
+    <h4>Gecorrigeerde feedregels</h4>
+<p class="empty">Geen supplemental-feedregels: de aanlevering bevat geen feed-fixbare wijziging.</p>
+  </section>
+  <section class="report-section" id="real-theme">
+    <h4>Voorgestelde themawijzigingen</h4>
+    <p>Een supplemental-feedregel kan de paginamarkup niet aanpassen. Bevindingen in deze klassen kunnen een wijziging vragen in uw Shopify-thema of app die de Product JSON-LD print; de voorgestelde correctie noemt welke kant afwijkt. Elke groep toont de voorgestelde correctie en het bewijs op artikelniveau.</p>
 <article class="fixgroup">
-  <h3>Missing or incomplete variant schema <code class="code">missing_variant_schema</code> <span class="count">1 finding</span></h3>
-  <ul class="fixlist">
-    <li>Emit a single Offer object for the requested variant (not an AggregateOffer and not an unmatched Offer list) with price, priceCurrency, availability, itemCondition, sku and priceValidUntil.</li>
-  </ul>
-  <p class="kicker">Item-level evidence</p>
-  <ul class="evidence-list">
-    <li><span class="eu">https://store-a.example/products/coffee-gift-subscription?variant=51414324773186</span>JSON-LD block #1 contains an offers list on single-variant URL 51414324773186</li>
-  </ul>
+<h5>Ontbrekend of onvolledig variantschema <code>missing_variant_schema</code> <span class="num">1 bevinding</span></h5>
+<p class="apply-note">Door u of uw ontwikkelaar toe te passen</p>
+<ul class="fixlist">
+  <li>Lever één Offer-object voor de gevraagde variant (geen AggregateOffer en geen niet-overeenkomende Offer-lijst) met price, priceCurrency, availability, itemCondition, sku en priceValidUntil.</li>
+</ul>
+<p class="field-label">Bewijs op artikelniveau</p>
+<ul class="evidence-list">
+  <li><span class="eu">https://store-a.example/products/coffee-gift-subscription?variant=51414324773186</span>JSON-LD-blok #1 bevat een offers-lijst op een URL voor één variant 51414324773186</li>
+</ul>
 </article>
-</section>
-<section class="section" id="real-items">
-  <p class="kicker">Full detail</p>
-  <h2>Per-item mismatch table</h2>
-<div class="tablewrap"><table class="items">
-<thead><tr><th>#</th><th>URL</th><th>Mismatch class</th><th>Evidence</th><th>Suggested fix</th></tr></thead>
-<tbody>
-<tr><td class="idx num">1</td><td class="url">https://store-a.example/products/coffee-gift-subscription?variant=51414324773186</td><td class="cls"><code>missing_variant_schema</code></td><td class="evidence">JSON-LD block #1 contains an offers list on single-variant URL 51414324773186</td><td class="fix">Emit a single Offer object for the requested variant (not an AggregateOffer and not an unmatched Offer list) with price, priceCurrency, availability, itemCondition, sku and priceValidUntil.</td></tr>
-</tbody></table></div>
-</section>
-<section class="section" id="real-not-verified">
-  <p class="kicker">Checks without enough evidence</p>
-  <h2>Not verified</h2>
-  <p>These checks were not counted as findings because the saved page HTML and any supplied feed did not contain enough evidence to confirm them either way.</p>
-<p class="empty">None — no checks were left unverified for this run.</p>
-</section>
-<section class="section" id="real-scope">
-  <p class="kicker">Scope and limits</p>
-  <h2>Scope and limits</h2>
-  <ul class="scope-list">
-    <li>This report covers only the saved product page HTML and any Merchant Center feed you supplied.</li>
-    <li>No live page was fetched; only the saved HTML and any supplied feed were inspected.</li>
-    <li>JavaScript-rendered page state was not inspected; only the saved HTML is used.</li>
-    <li>Only the five evidence classes are checked: <code>duplicate_product_jsonld</code>, <code>offer_price_variant_mismatch</code>, <code>missing_variant_schema</code>, <code>availability_conflict</code>, <code>feed_field_mismatch</code>.</li>
-    <li>Everything else is listed under <b>Not verified</b>.</li>
-  </ul>
-</section>
-<section class="section" id="real-review">
-  <p class="kicker">What happens next</p>
-  <h2>Merchant Center review is Google's decision</h2>
-  <p class="guarantee"><strong>Merchant Center approval and review is Google's decision and is not guaranteed.</strong> This report supplies corrected feed rows and page fixes for the evidence we could verify, and lists every check that could not be verified; it cannot promise that Google will approve an item after re-review.</p>
-</section>
-</div>
-<div class="sample-block" id="synthetic-fixture-sample">
-  <p class="sample-tag synthetic">SYNTHETIC fixture — invented data</p>
-  <h2 class="sample-label">Sample 2 — Synthetic duplicate Product JSON-LD + price conflict</h2>
-  <p class="sample-note">Source: the synthetic <code>store-a.example</code> fixture <code>fixtures/duplicate_product_price.html</code> and its synthetic feed row. This is invented example data, not a real store. The analyzer reports the duplicate Product JSON-LD block, a price conflict and 1 supplemental-feed row (29.95 EUR).</p>
-<section class="hero">
-  <p class="kicker">Repair report · reference SS-SAMPLE-002</p>
-  <h1>Merchant Center variant repair report for Store A (synthetic fixture)</h1>
-  <p class="meta"><span><b>Store</b>Store A (synthetic fixture)</span><span><b>Reference</b><code>SS-SAMPLE-002</code></span><span><b>Product URLs</b><span class="num">1</span></span><span><b>Mismatches</b><span class="num">3</span></span></p>
-  <p class="lede summary">This report covers 1 product URL for Store A (synthetic fixture) (ref SS-SAMPLE-002), checked against the saved product page HTML and any supplied Merchant Center feed. It found 3 mismatches across 2 mismatch classes — Duplicate Product JSON-LD: 1, Offer price vs selected variant: 2. 1 corrected supplemental-feed row is included for you to upload, and 0 checks could not be verified from the evidence supplied.</p>
-</section>
-<section class="section" id="synthetic-overview">
-  <p class="kicker">Findings at a glance</p>
-  <h2>Mismatches by class</h2>
+  </section>
+  <section class="report-section" id="real-items">
+    <h4>Itembewijs</h4>
+<ol class="findings">
+<li class="finding">
+  <p class="finding-head">Bevinding <span class="num">1</span> · <span class="status">Geconstateerd</span> <span class="neq" aria-hidden="true">≠</span></p>
+  <dl class="finding-fields">
+    <div class="field"><dt>URL</dt><dd class="url">https://store-a.example/products/coffee-gift-subscription?variant=51414324773186</dd></div>
+    <div class="field"><dt>Klasse</dt><dd><code>missing_variant_schema</code></dd></div>
+    <div class="field"><dt>Bewijs</dt><dd>JSON-LD-blok #1 bevat een offers-lijst op een URL voor één variant 51414324773186</dd></div>
+    <div class="field"><dt>Voorgestelde fix</dt><dd>Lever één Offer-object voor de gevraagde variant (geen AggregateOffer en geen niet-overeenkomende Offer-lijst) met price, priceCurrency, availability, itemCondition, sku en priceValidUntil.</dd></div>
+  </dl>
+</li>
+</ol>
+  </section>
+  <section class="report-section" id="real-not-verified">
+    <h4>Niet geverifieerd</h4>
+    <p>Deze controles zijn niet als bevinding geteld omdat de opgeslagen pagina-HTML en de aangeleverde feed niet genoeg bewijs bevatten om ze in een van beide richtingen te bevestigen.</p>
+<p class="empty">Geen — er zijn geen controles onbevestigd gelaten in deze run.</p>
+  </section>
+  <section class="report-section" id="real-scope">
+    <h4>Scope en grenzen</h4>
+    <ul class="scope-list">
+      <li>Dit rapport dekt alleen de opgeslagen productpagina-HTML en de aangeleverde Merchant Center-feed.</li>
+      <li>Er is geen live pagina opgehaald; alleen de opgeslagen HTML en de aangeleverde feed zijn gecontroleerd.</li>
+      <li>Met JavaScript gerenderde paginastatus is niet gecontroleerd; alleen de opgeslagen HTML is gebruikt.</li>
+      <li>Alleen de vijf bewijsklassen worden gecontroleerd: <code>duplicate_product_jsonld</code>, <code>offer_price_variant_mismatch</code>, <code>missing_variant_schema</code>, <code>availability_conflict</code>, <code>feed_field_mismatch</code>.</li>
+      <li>Al het overige staat onder <b>Niet geverifieerd</b>.</li>
+      <li>ShelfSurgeon levert bewijs, gecorrigeerde feedregels en voorgestelde themawijzigingen. U of uw ontwikkelaar past themawijzigingen toe; Google beslist over goedkeuring.</li>
+    </ul>
+  </section>
+  <section class="report-section" id="real-review">
+    <h4>Google beslist over goedkeuring</h4>
+    <p class="guarantee"><strong>Merchant Center-goedkeuring en -beoordeling zijn een beslissing van Google en niet gegarandeerd.</strong> Dit rapport levert gecorrigeerde feedregels en paginafixes voor het bewijs dat geverifieerd kon worden, en noemt elke controle die niet geverifieerd kon worden; het kan niet beloven dat Google een item na herbeoordeling goedkeurt.</p>
+  </section>
+</article>
+  </section>
+  <section class="sample-block synthetic" id="synthetic-fixture-sample" data-sample-block="synthetic" aria-labelledby="synthetic-sample-title">
+    <header class="sample-head">
+      <p class="provenance synthetic">SYNTHETISCH · Synthetisch</p>
+      <h2 id="synthetic-sample-title">Voorbeeld 2 — SYNTHETISCH: dubbele Product JSON-LD en prijsconflict</h2>
+      <p class="sample-meta"><code>store-a.example</code> · <code>fixtures/duplicate_product_price.html</code> · 3 bevindingen · 1 supplemental-feedregel (29.95 EUR)</p>
+      <p class="sample-note">Bron: de synthetische fixture <code>store-a.example</code> en de bijbehorende synthetische feedregel. Dit is verzonnen voorbeelddata, geen echte winkel. De analyzer meldt het dubbele Product JSON-LD-blok, een prijsconflict en 1 supplemental-feedregel (29.95 EUR).</p>
+    </header>
+<article class="report" aria-labelledby="synthetic-report-title">
+  <header class="report-cover">
+    <h3 id="synthetic-report-title">Reparatierapport voor Store A (synthetische fixture)</h3>
+    <dl class="report-meta">
+      <div><dt>Winkel</dt><dd>Store A (synthetische fixture)</dd></div>
+      <div><dt>Referentie</dt><dd><code>SS-SAMPLE-002</code></dd></div>
+      <div><dt>Product-URL's</dt><dd class="num">1</dd></div>
+      <div><dt>Bevindingen</dt><dd class="num">3</dd></div>
+    </dl>
+    <p class="report-summary">Dit rapport dekt 1 product-URL voor Store A (synthetische fixture) (referentie SS-SAMPLE-002), gecontroleerd tegen de opgeslagen productpagina-HTML en de aangeleverde Merchant Center-feed. De analyzer vond 3 bevindingen in 2 klassen — Dubbele Product JSON-LD: 1, Offer.price vs geselecteerde variant: 2. 1 gecorrigeerde supplemental-feedregel is bijgevoegd. 0 controles konden niet worden geverifieerd met het aangeleverde bewijs.</p>
+  </header>
+  <section class="report-section" id="synthetic-overview">
+    <h4>Mismatches per klasse</h4>
 <div class="tablewrap"><table class="counts">
-<thead><tr><th>Mismatch class</th><th>What it means</th><th>Count</th></tr></thead>
+<thead><tr><th>Mismatchklasse</th><th>Wat het betekent</th><th>Aantal</th></tr></thead>
 <tbody>
-<tr><td class="cls"><code>duplicate_product_jsonld</code></td><td>Two or more Product/ProductGroup JSON-LD blocks on one page.</td><td class="num">1</td></tr>
-<tr><td class="cls"><code>offer_price_variant_mismatch</code></td><td>An Offer price disagrees with the requested variant's price evidence or the feed price.</td><td class="num">2</td></tr>
+<tr><td class="cls"><code>duplicate_product_jsonld</code></td><td>Twee of meer Product/ProductGroup JSON-LD-blokken op één pagina.</td><td class="num">1</td></tr>
+<tr><td class="cls"><code>offer_price_variant_mismatch</code></td><td>Een Offer-prijs wijkt af van het prijsbewijs van de gevraagde variant of van de feedprijs.</td><td class="num">2</td></tr>
 </tbody></table></div>
-</section>
-<section class="section" id="synthetic-feed">
-  <p class="kicker">What we fixed</p>
-  <h2>What we changed in the supplemental feed</h2>
-  <p>These 1 row come from <code>supplemental_feed.csv</code> and are the corrected feed values for the items whose price, availability or condition the analyzer could resolve from evidence. Upload them as a supplemental feed in Merchant Center; page-only schema fixes are not delivered as feed rows.</p>
-<div class="tablewrap"><table class="feedrow" id="synthetic-feed-table">
+  </section>
+  <section class="report-section" id="synthetic-feed">
+    <h4>Gecorrigeerde feedregels</h4>
+<p>Deze regels komen uit <code>supplemental_feed.csv</code> en zijn de gecorrigeerde feedwaarden voor items waarvan de analyzer prijs, availability of conditie uit bewijs kon vaststellen. Upload ze als supplemental feed in Merchant Center; wijzigingen die alleen de pagina-JSON-LD betreffen, worden niet als feedregel geleverd.</p>
+<div class="feed-scroll" role="region" aria-labelledby="synthetic-feed-scroll-label" tabindex="0">
+<p class="scroll-label" id="synthetic-feed-scroll-label">Feedregel — horizontaal scrollen voor alle kolommen</p>
+<table class="feedrow">
 <thead><tr><th>id</th><th>title</th><th>price</th><th>availability</th><th>condition</th><th>link</th></tr></thead>
 <tbody>
 <tr class="feed-row"><td>shopify_NL_1001_11111111111</td><td>Store A Brew Mug</td><td>29.95 EUR</td><td>in_stock</td><td>new</td><td>https://store-a.example/products/brew-mug?variant=11111111111</td></tr>
 </tbody></table></div>
-  <p class="note">Feed-side mismatch classes present: <code>offer_price_variant_mismatch</code>.</p>
-</section>
-<section class="section" id="synthetic-theme">
-  <p class="kicker">What you must change</p>
-  <h2>What you must change in your store theme / Product JSON-LD</h2>
-  <p>A supplemental feed row cannot fix the page markup. Findings in these classes may require a change in your Shopify theme or app that prints the Product JSON-LD; the suggested fix states which side disagrees. Each group lists the analyzer's suggested fix and the item-level evidence.</p>
+  </section>
+  <section class="report-section" id="synthetic-theme">
+    <h4>Voorgestelde themawijzigingen</h4>
+    <p>Een supplemental-feedregel kan de paginamarkup niet aanpassen. Bevindingen in deze klassen kunnen een wijziging vragen in uw Shopify-thema of app die de Product JSON-LD print; de voorgestelde correctie noemt welke kant afwijkt. Elke groep toont de voorgestelde correctie en het bewijs op artikelniveau.</p>
 <article class="fixgroup">
-  <h3>Duplicate Product JSON-LD <code class="code">duplicate_product_jsonld</code> <span class="count">1 finding</span></h3>
-  <ul class="fixlist">
-    <li>Keep exactly one Product JSON-LD block per variant URL: remove the app-injected duplicate (usually the second block) or merge the blocks so the selected variant has one Offer with the correct price.</li>
-  </ul>
-  <p class="kicker">Item-level evidence</p>
-  <ul class="evidence-list">
-    <li><span class="eu">https://store-a.example/products/brew-mug?variant=11111111111</span>2 Product JSON-LD blocks on one page: block #1 (script #1, @type=Product, sku=11111111111, Offer.price=24.95 EUR, availability=schema.org/InStock); block #2 (script #2, @type=Product, sku=11111111111, Offer.price=29.95 EUR, availability=schema.org/InStock); conflicting Offer prices across blocks: 24.95 EUR, 29.95 EUR</li>
-  </ul>
+<h5>Dubbele Product JSON-LD <code>duplicate_product_jsonld</code> <span class="num">1 bevinding</span></h5>
+<p class="apply-note">Door u of uw ontwikkelaar toe te passen</p>
+<ul class="fixlist">
+  <li>Behoud exact één Product JSON-LD-blok per variant-URL: verwijder het dubbele blok van de app (meestal het tweede blok) of voeg de blokken samen zodat de geselecteerde variant één Offer met de juiste prijs heeft.</li>
+</ul>
+<p class="field-label">Bewijs op artikelniveau</p>
+<ul class="evidence-list">
+  <li><span class="eu">https://store-a.example/products/brew-mug?variant=11111111111</span>2 Product JSON-LD-blokken op één pagina: blok #1 (script #1, @type=Product, sku=11111111111, Offer.price=24.95 EUR, availability=schema.org/InStock); blok #2 (script #2, @type=Product, sku=11111111111, Offer.price=29.95 EUR, availability=schema.org/InStock); tegenstrijdige Offer-prijzen tussen blokken: 24.95 EUR, 29.95 EUR</li>
+</ul>
 </article>
 <article class="fixgroup">
-  <h3>Offer price vs selected variant <code class="code">offer_price_variant_mismatch</code> <span class="count">2 findings</span></h3>
-  <ul class="fixlist">
-    <li>Align the page JSON-LD and the feed row to one price for variant 11111111111: 29.95 EUR (source: &lt;div data-variant-id=11111111111 data-variant-price&gt;). Update whichever side disagrees, after checking the variant price in the store admin.</li>
-  </ul>
-  <p class="kicker">Item-level evidence</p>
-  <ul class="evidence-list">
-    <li><span class="eu">https://store-a.example/products/brew-mug?variant=11111111111</span>JSON-LD block #1 Offer.price is 24.95 EUR but the reference price (&lt;div data-variant-id=11111111111 data-variant-price&gt;) is 29.95 EUR</li>
-    <li><span class="eu">https://store-a.example/products/brew-mug?variant=11111111111</span>feed row shopify_NL_1001_11111111111 price is 24.95 EUR but the reference price (&lt;div data-variant-id=11111111111 data-variant-price&gt;) is 29.95 EUR</li>
-  </ul>
+<h5>Offer.price vs geselecteerde variant <code>offer_price_variant_mismatch</code> <span class="num">2 bevindingen</span></h5>
+<p class="apply-note">Door u of uw ontwikkelaar toe te passen</p>
+<ul class="fixlist">
+  <li>Lijn de pagina-JSON-LD en de feedregel af op één prijs voor variant 11111111111: 29.95 EUR (bron: &lt;div data-variant-id=11111111111 data-variant-price&gt;). Werk de kant bij die afwijkt, nadat u de variantprijs in de winkelbeheeromgeving heeft gecontroleerd.</li>
+</ul>
+<p class="field-label">Bewijs op artikelniveau</p>
+<ul class="evidence-list">
+  <li><span class="eu">https://store-a.example/products/brew-mug?variant=11111111111</span>JSON-LD-blok #1 Offer.price is 24.95 EUR maar de referentieprijs (&lt;div data-variant-id=11111111111 data-variant-price&gt;) is 29.95 EUR</li>
+  <li><span class="eu">https://store-a.example/products/brew-mug?variant=11111111111</span>feedregel shopify_NL_1001_11111111111 prijs is 24.95 EUR maar de referentieprijs (&lt;div data-variant-id=11111111111 data-variant-price&gt;) is 29.95 EUR</li>
+</ul>
 </article>
-</section>
-<section class="section" id="synthetic-items">
-  <p class="kicker">Full detail</p>
-  <h2>Per-item mismatch table</h2>
-<div class="tablewrap"><table class="items">
-<thead><tr><th>#</th><th>URL</th><th>Mismatch class</th><th>Evidence</th><th>Suggested fix</th></tr></thead>
-<tbody>
-<tr><td class="idx num">1</td><td class="url">https://store-a.example/products/brew-mug?variant=11111111111</td><td class="cls"><code>duplicate_product_jsonld</code></td><td class="evidence">2 Product JSON-LD blocks on one page: block #1 (script #1, @type=Product, sku=11111111111, Offer.price=24.95 EUR, availability=schema.org/InStock); block #2 (script #2, @type=Product, sku=11111111111, Offer.price=29.95 EUR, availability=schema.org/InStock); conflicting Offer prices across blocks: 24.95 EUR, 29.95 EUR</td><td class="fix">Keep exactly one Product JSON-LD block per variant URL: remove the app-injected duplicate (usually the second block) or merge the blocks so the selected variant has one Offer with the correct price.</td></tr>
-<tr><td class="idx num">2</td><td class="url">https://store-a.example/products/brew-mug?variant=11111111111</td><td class="cls"><code>offer_price_variant_mismatch</code></td><td class="evidence">JSON-LD block #1 Offer.price is 24.95 EUR but the reference price (&lt;div data-variant-id=11111111111 data-variant-price&gt;) is 29.95 EUR</td><td class="fix">Align the page JSON-LD and the feed row to one price for variant 11111111111: 29.95 EUR (source: &lt;div data-variant-id=11111111111 data-variant-price&gt;). Update whichever side disagrees, after checking the variant price in the store admin.</td></tr>
-<tr><td class="idx num">3</td><td class="url">https://store-a.example/products/brew-mug?variant=11111111111</td><td class="cls"><code>offer_price_variant_mismatch</code></td><td class="evidence">feed row shopify_NL_1001_11111111111 price is 24.95 EUR but the reference price (&lt;div data-variant-id=11111111111 data-variant-price&gt;) is 29.95 EUR</td><td class="fix">Align the page JSON-LD and the feed row to one price for variant 11111111111: 29.95 EUR (source: &lt;div data-variant-id=11111111111 data-variant-price&gt;). Update whichever side disagrees, after checking the variant price in the store admin.</td></tr>
-</tbody></table></div>
-</section>
-<section class="section" id="synthetic-not-verified">
-  <p class="kicker">Checks without enough evidence</p>
-  <h2>Not verified</h2>
-  <p>These checks were not counted as findings because the saved page HTML and any supplied feed did not contain enough evidence to confirm them either way.</p>
-<p class="empty">None — no checks were left unverified for this run.</p>
-</section>
-<section class="section" id="synthetic-scope">
-  <p class="kicker">Scope and limits</p>
-  <h2>Scope and limits</h2>
-  <ul class="scope-list">
-    <li>This report covers only the saved product page HTML and any Merchant Center feed you supplied.</li>
-    <li>No live page was fetched; only the saved HTML and any supplied feed were inspected.</li>
-    <li>JavaScript-rendered page state was not inspected; only the saved HTML is used.</li>
-    <li>Only the five evidence classes are checked: <code>duplicate_product_jsonld</code>, <code>offer_price_variant_mismatch</code>, <code>missing_variant_schema</code>, <code>availability_conflict</code>, <code>feed_field_mismatch</code>.</li>
-    <li>Everything else is listed under <b>Not verified</b>.</li>
-  </ul>
-</section>
-<section class="section" id="synthetic-review">
-  <p class="kicker">What happens next</p>
-  <h2>Merchant Center review is Google's decision</h2>
-  <p class="guarantee"><strong>Merchant Center approval and review is Google's decision and is not guaranteed.</strong> This report supplies corrected feed rows and page fixes for the evidence we could verify, and lists every check that could not be verified; it cannot promise that Google will approve an item after re-review.</p>
-</section>
-</div>
-  <section class="terms" aria-labelledby="terms-title">
-    <div class="section-head">
-      <p class="kicker">Terms in plain English</p>
-      <h2 id="terms-title">Eligibility, scope, refunds and privacy</h2>
-    </div>
+  </section>
+  <section class="report-section" id="synthetic-items">
+    <h4>Itembewijs</h4>
+<ol class="findings">
+<li class="finding">
+  <p class="finding-head">Bevinding <span class="num">1</span> · <span class="status">Geconstateerd</span> <span class="neq" aria-hidden="true">≠</span></p>
+  <dl class="finding-fields">
+    <div class="field"><dt>URL</dt><dd class="url">https://store-a.example/products/brew-mug?variant=11111111111</dd></div>
+    <div class="field"><dt>Klasse</dt><dd><code>duplicate_product_jsonld</code></dd></div>
+    <div class="field"><dt>Bewijs</dt><dd>2 Product JSON-LD-blokken op één pagina: blok #1 (script #1, @type=Product, sku=11111111111, Offer.price=24.95 EUR, availability=schema.org/InStock); blok #2 (script #2, @type=Product, sku=11111111111, Offer.price=29.95 EUR, availability=schema.org/InStock); tegenstrijdige Offer-prijzen tussen blokken: 24.95 EUR, 29.95 EUR</dd></div>
+    <div class="field"><dt>Voorgestelde fix</dt><dd>Behoud exact één Product JSON-LD-blok per variant-URL: verwijder het dubbele blok van de app (meestal het tweede blok) of voeg de blokken samen zodat de geselecteerde variant één Offer met de juiste prijs heeft.</dd></div>
+  </dl>
+</li>
+<li class="finding">
+  <p class="finding-head">Bevinding <span class="num">2</span> · <span class="status">Geconstateerd</span> <span class="neq" aria-hidden="true">≠</span></p>
+  <dl class="finding-fields">
+    <div class="field"><dt>URL</dt><dd class="url">https://store-a.example/products/brew-mug?variant=11111111111</dd></div>
+    <div class="field"><dt>Klasse</dt><dd><code>offer_price_variant_mismatch</code></dd></div>
+    <div class="field"><dt>Bewijs</dt><dd>JSON-LD-blok #1 Offer.price is 24.95 EUR maar de referentieprijs (&lt;div data-variant-id=11111111111 data-variant-price&gt;) is 29.95 EUR</dd></div>
+    <div class="field"><dt>Voorgestelde fix</dt><dd>Lijn de pagina-JSON-LD en de feedregel af op één prijs voor variant 11111111111: 29.95 EUR (bron: &lt;div data-variant-id=11111111111 data-variant-price&gt;). Werk de kant bij die afwijkt, nadat u de variantprijs in de winkelbeheeromgeving heeft gecontroleerd.</dd></div>
+  </dl>
+</li>
+<li class="finding">
+  <p class="finding-head">Bevinding <span class="num">3</span> · <span class="status">Geconstateerd</span> <span class="neq" aria-hidden="true">≠</span></p>
+  <dl class="finding-fields">
+    <div class="field"><dt>URL</dt><dd class="url">https://store-a.example/products/brew-mug?variant=11111111111</dd></div>
+    <div class="field"><dt>Klasse</dt><dd><code>offer_price_variant_mismatch</code></dd></div>
+    <div class="field"><dt>Bewijs</dt><dd>feedregel shopify_NL_1001_11111111111 prijs is 24.95 EUR maar de referentieprijs (&lt;div data-variant-id=11111111111 data-variant-price&gt;) is 29.95 EUR</dd></div>
+    <div class="field"><dt>Voorgestelde fix</dt><dd>Lijn de pagina-JSON-LD en de feedregel af op één prijs voor variant 11111111111: 29.95 EUR (bron: &lt;div data-variant-id=11111111111 data-variant-price&gt;). Werk de kant bij die afwijkt, nadat u de variantprijs in de winkelbeheeromgeving heeft gecontroleerd.</dd></div>
+  </dl>
+</li>
+</ol>
+  </section>
+  <section class="report-section" id="synthetic-not-verified">
+    <h4>Niet geverifieerd</h4>
+    <p>Deze controles zijn niet als bevinding geteld omdat de opgeslagen pagina-HTML en de aangeleverde feed niet genoeg bewijs bevatten om ze in een van beide richtingen te bevestigen.</p>
+<p class="empty">Geen — er zijn geen controles onbevestigd gelaten in deze run.</p>
+  </section>
+  <section class="report-section" id="synthetic-scope">
+    <h4>Scope en grenzen</h4>
+    <ul class="scope-list">
+      <li>Dit rapport dekt alleen de opgeslagen productpagina-HTML en de aangeleverde Merchant Center-feed.</li>
+      <li>Er is geen live pagina opgehaald; alleen de opgeslagen HTML en de aangeleverde feed zijn gecontroleerd.</li>
+      <li>Met JavaScript gerenderde paginastatus is niet gecontroleerd; alleen de opgeslagen HTML is gebruikt.</li>
+      <li>Alleen de vijf bewijsklassen worden gecontroleerd: <code>duplicate_product_jsonld</code>, <code>offer_price_variant_mismatch</code>, <code>missing_variant_schema</code>, <code>availability_conflict</code>, <code>feed_field_mismatch</code>.</li>
+      <li>Al het overige staat onder <b>Niet geverifieerd</b>.</li>
+      <li>ShelfSurgeon levert bewijs, gecorrigeerde feedregels en voorgestelde themawijzigingen. U of uw ontwikkelaar past themawijzigingen toe; Google beslist over goedkeuring.</li>
+    </ul>
+  </section>
+  <section class="report-section" id="synthetic-review">
+    <h4>Google beslist over goedkeuring</h4>
+    <p class="guarantee"><strong>Merchant Center-goedkeuring en -beoordeling zijn een beslissing van Google en niet gegarandeerd.</strong> Dit rapport levert gecorrigeerde feedregels en paginafixes voor het bewijs dat geverifieerd kon worden, en noemt elke controle die niet geverifieerd kon worden; het kan niet beloven dat Google een item na herbeoordeling goedkeurt.</p>
+  </section>
+</article>
+  </section>
+  <section class="terms" id="terms-title" aria-labelledby="terms-title-heading">
+    <h2 id="terms-title-heading">Voorwaarden, scope en privacy</h2>
     <div class="terms-grid">
       <article class="terms-card">
-        <h3>Eligibility</h3>
-        <p>ShelfSurgeon is for businesses (B2B) and Netherlands-based merchants only. We do not accept requests from consumers or from merchants outside the Netherlands until the official Dutch KOR position on cross-border services is confirmed.</p>
+        <h3>Toegang</h3>
+        <p>ShelfSurgeon is alleen voor bedrijven (B2B) en winkels in Nederland. Wij accepteren geen aanvragen van consumenten of van winkels buiten Nederland totdat de officiële Nederlandse KOR-positie over grensoverschrijdende diensten is bevestigd.</p>
       </article>
       <article class="terms-card">
-        <h3>Delivery scope and turnaround</h3>
-        <p>One request is €99 per product URL (up to 100 variant URLs) and covers that product URL plus the matching Merchant Center feed rows: you receive one item-level mismatch report with any suggested supplemental-feed rows, delivered by email within 3 working days after payment is booked.</p>
+        <h3>Scope en levering</h3>
+        <p>Eén aanvraag is €99 totaal voor één product-URL, maximaal 100 variant-URL's van dat product en de passende Merchant Center-feedregels: u ontvangt één rapport op artikelniveau met eventuele gecorrigeerde supplemental-feedregels, per e-mail geleverd binnen 3 werkdagen nadat de €99-betaling is geboekt.</p>
       </article>
       <article class="terms-card">
-        <h3>No fixable mismatch</h3>
-        <p>If the analyzer finds no confirmed fixable mismatch in the five checked classes on the supplied product URL and its matching feed rows, the report says so plainly and no fee is due: we do not invoice, or we refund the €99 in full if it was already paid.</p>
+        <h3>Geen verhelpbare mismatch</h3>
+        <p>Geen bevestigde verhelpbare mismatch in de vijf controles? Dan is geen vergoeding verschuldigd. Een reeds betaalde €99 wordt volledig terugbetaald.</p>
       </article>
       <article class="terms-card">
         <h3>Privacy</h3>
-        <p>The controller for the product URL, matching Merchant Center feed rows and reply-to email you send, plus your order record, is the company identified in the statutory footer below (KvK 63691051, Rosestraat 1137 3071AL Rotterdam). We process them to handle and deliver your order (performance of a contract) and to keep invoices (legal obligation), sharing only with the service providers that run this service — GitHub Pages for hosting, Resend for email delivery and our treasury bank for payment — and we delete the temporary page and feed inputs after delivery while the encrypted order record is kept for order handling and invoices are kept for 7 years. You can request access, correction, restriction, objection, or erasure of your order data other than invoice records, which we must keep for 7 years under Dutch tax law, by emailing <code class="request-email">hallo@shelfsurgeon.nl</code>. You can complain to the Autoriteit Persoonsgegevens, and this page sets no cookies and loads no tracking scripts.</p>
+        <p>De beheerder van ShelfSurgeon (KvK 63691051, Rosestraat 1137 3071AL Rotterdam) is verwerkingsverantwoordelijke voor de product-URL, de passende Merchant Center-feedregels en het antwoordadres dat u mailt, plus uw orderrecord. Wij verwerken die om uw aanvraag te behandelen en te leveren (uitvoering van een overeenkomst) en om facturen te bewaren (wettelijke verplichting), alleen met de dienstverleners die deze service draaien — GitHub Pages voor hosting, Resend voor e-maillevering en onze treasurybank voor betaling — en wij verwijderen de tijdelijke pagina- en feedinvoer na levering, bewaren het versleutelde orderrecord voor orderafhandeling en bewaren facturen 7 jaar. U kunt verzoeken om inzage, correctie, beperking, bezwaar of verwijdering van uw ordergegevens behalve factuurgegevens, die wij 7 jaar moeten bewaren onder Nederlands belastingrecht, door te mailen naar <code>hallo@shelfsurgeon.nl</code>. U kunt klagen bij de Autoriteit Persoonsgegevens. Deze pagina zet geen cookies en laadt geen trackingscripts.</p>
       </article>
     </div>
-    <p class="note">Merchant Center approval is Google&apos;s decision and is not guaranteed; ShelfSurgeon is not affiliated with Google or Shopify.</p>
-    <p class="sample-cta"><a href="mailto:hallo@shelfsurgeon.nl?subject=ShelfSurgeon%20repair%20request">Email one product URL and its matching feed rows</a></p>
+    <p class="note">Merchant Center-goedkeuring is een beslissing van Google en niet gegarandeerd; ShelfSurgeon is niet verbonden aan Google of Shopify.</p>
+  </section>
+  <section class="cta-band" aria-labelledby="cta-title">
+    <div><h2 id="cta-title">Eén product-URL mailen</h2><p>Stuur de product-URL en de passende Merchant Center-feedregels naar hallo@shelfsurgeon.nl. De analyzer beoordeelt de aangeleverde bestanden; er is geen formulier of betaalstap op deze pagina.</p></div>
+    <p><a class="button" href="mailto:hallo@shelfsurgeon.nl?subject=ShelfSurgeon%20reparatieaanvraag">Product-URL en feedregels mailen</a></p>
   </section>
 </main>
 <footer class="footer">
   <p class="legal"><span lang="nl">ShelfSurgeon is een initiatief van Loosely Coupled — KvK: 63691051 · Btw-id: NL001155966B17 · Rosestraat 1137 3071AL Rotterdam, Nederland · ceo@looselycoupled.nl. Vrijgesteld van btw o.g.v. de KOR.</span></p>
 </footer>
 </div>
+<script>
+(function () {
+  var nav = document.querySelector('[data-samples]');
+  if (!nav) { return; }
+  var tabs = Array.prototype.slice.call(nav.querySelectorAll('[data-sample-tab]'));
+  var blocks = Array.prototype.slice.call(document.querySelectorAll('[data-sample-block]'));
+  if (!tabs.length || !blocks.length) { return; }
+  nav.classList.add('is-enhanced');
+  function activate(key) {
+    tabs.forEach(function (tab) {
+      var on = tab.getAttribute('data-sample-tab') === key;
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.setAttribute('tabindex', on ? '0' : '-1');
+      tab.classList.toggle('is-active', on);
+      var state = tab.querySelector('.tab-state');
+      if (state) { state.textContent = on ? 'Geselecteerd' : ''; }
+    });
+    blocks.forEach(function (block) {
+      var on = block.getAttribute('data-sample-block') === key;
+      block.hidden = !on;
+      block.classList.toggle('is-active', on);
+    });
+  }
+  tabs.forEach(function (tab, index) {
+    tab.addEventListener('click', function () {
+      activate(tab.getAttribute('data-sample-tab'));
+    });
+    tab.addEventListener('keydown', function (event) {
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') { return; }
+      event.preventDefault();
+      var step = event.key === 'ArrowRight' ? 1 : -1;
+      var next = (index + step + tabs.length) % tabs.length;
+      tabs[next].focus();
+      activate(tabs[next].getAttribute('data-sample-tab'));
+    });
+  });
+  activate(tabs[0].getAttribute('data-sample-tab'));
+})();
+</script>
 </body>
 </html>
